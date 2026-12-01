@@ -264,7 +264,8 @@ var St=[{id:"prayer",name:"守望花園",href:"./prayer.html",icon:"flame",menuI
 .tbc-lg-tip{ display:flex; align-items:flex-start; gap:8px; font-size:12px; font-weight:500; line-height:1.6; color:var(--lg-warn-ink); background:var(--lg-warn-bg); border:1px solid var(--lg-warn-line); border-radius:8px; padding:12px; margin-bottom:16px; }
 .tbc-lg-tip svg{ margin-top:2px; }
 .tbc-lg-err{ display:flex; align-items:flex-start; gap:8px; color:var(--bad,#d4380d); background:rgba(220,38,38,.07); border:1px solid rgba(220,38,38,.18); border-radius:8px; padding:10px 12px; font-size:14px; font-weight:500; margin-bottom:16px; }
-.tbc-lg-err svg{ margin-top:2px; }
+.tbc-lg-err svg{ flex:none; margin-top:2px; }
+.tbc-lg-err span{ min-width:0; overflow-wrap:anywhere; }
 .tbc-lg-sub{ width:100%; height:48px; margin-top:8px !important; border-radius:9999px; font-size:16px; font-weight:500; background:var(--btn,#334155); color:var(--on-btn,#fff); transition:background-color .15s ease; }
 .tbc-lg-sub:hover{ background:var(--btn-hover,#1e293b); } .tbc-lg-sub:active{ background:var(--btn-press,#0f172a); }
 .tbc-lg-sub:disabled{ opacity:.5; cursor:not-allowed; pointer-events:none; }
@@ -272,7 +273,7 @@ var St=[{id:"prayer",name:"守望花園",href:"./prayer.html",icon:"flame",menuI
 .tbc-lg-links button{ color:var(--primary,#8806ce); font-weight:500; padding:4px 2px; }
 .tbc-lg-links button:hover{ color:var(--primary-hover,#7205ad); }
 .tbc-lg-note{ font-size:12px; color:#94a3b8; padding-top:16px; border-top:1px solid var(--lg-line); }
-`,It=!1,Zt=()=>{if(It)return;It=!0;let e=document.createElement("style");e.setAttribute("data-tbc","shell-auth"),e.textContent=Wt,document.head.appendChild(e)},Jt=(e,n)=>{let a=e&&e.message||"";return/Invalid login credentials/i.test(a)?"登入失敗：帳號或密碼錯誤":/User already registered/i.test(a)?"Oops！帳號已經註冊過了":/Password should be at least/i.test(a)?"密碼長度至少需 6 個字元":/查無此帳號|驗證時發生錯誤|兩次輸入的密碼不同/.test(a)?a:n?a||"註冊發生問題，稍後再試":"登入發生問題，稍後再試"};function Ct({supabase:e,signup:n=!1,cancel:a="close",homeHref:r="./index.html",onCancel:m,onSuccess:N}={}){Zt();let B=!1,G=!1,y=!1,P=document.body.style.overflow;document.body.style.overflow="hidden";let L=document.createElement("div");L.className="tbc-lg",L.setAttribute("role","dialog"),L.setAttribute("aria-modal","true"),L.setAttribute("aria-labelledby","tbc-lg-title"),L.innerHTML=`<div class="tbc-lg-in">
+`,It=!1,Zt=()=>{if(It)return;It=!0;let e=document.createElement("style");e.setAttribute("data-tbc","shell-auth"),e.textContent=Wt,document.head.appendChild(e)},Jt=(e,n)=>{let a=e&&e.message||"";return/Invalid login credentials/i.test(a)?"登入失敗：帳號或密碼錯誤":/User already registered/i.test(a)?"Oops！帳號已經註冊過了":/Password should be at least/i.test(a)?"密碼長度至少需 6 個字元":/Password should contain at least one character/i.test(a)?"密碼須包含英文字母及數字":/查無此帳號|驗證時發生錯誤|兩次輸入的密碼不同/.test(a)?a:n?a||"註冊發生問題，稍後再試":"登入發生問題，稍後再試"};function Ct({supabase:e,signup:n=!1,cancel:a="close",homeHref:r="./index.html",onCancel:m,onSuccess:N}={}){Zt();let B=!1,G=!1,y=!1,P=document.body.style.overflow;document.body.style.overflow="hidden";let L=document.createElement("div");L.className="tbc-lg",L.setAttribute("role","dialog"),L.setAttribute("aria-modal","true"),L.setAttribute("aria-labelledby","tbc-lg-title"),L.innerHTML=`<div class="tbc-lg-in">
     <div class="tbc-lg-head">
       <button type="button" class="tbc-lg-x" data-x aria-label="${a==="back"?"回上一頁":"關閉登入畫面"}">${U(a==="back"?"left":"x",22)}</button>
       <span id="tbc-lg-title"></span><i></i>
